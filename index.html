@@ -61,6 +61,7 @@ document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe
                 <a href="#how" class="transition-colors hover:text-white">Cómo funciona</a>
                 <a href="#benefits" class="transition-colors hover:text-white">Beneficios</a>
                 <a href="#use-cases" class="transition-colors hover:text-white">Casos de uso</a>
+                <a href="#blog" class="transition-colors hover:text-white">Blog</a>
             </div>
             <div class="flex items-center gap-4">
                 <a href="#" class="transition-colors hidden sm:block hover:text-indigo-400 text-sm font-medium text-white">Registrarse</a>
@@ -76,14 +77,17 @@ document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe
             <!-- Hero Content -->
             <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 z-20 px-6 lg:px-12 relative gap-16 items-center pt-12 pb-24">
                 <div class="space-y-8 max-w-2xl">
-                    <div class="inline-flex animate-on-scroll text-xs font-medium text-indigo-300 bg-indigo-500/10 border-indigo-500/20 border rounded-full pt-1 pr-3 pb-1 pl-3 gap-x-2 gap-y-2 items-center">Simulaciones X Customer Success</div>
+                    <div class="inline-flex animate-on-scroll text-xs font-medium text-indigo-300 bg-indigo-500/10 border-indigo-500/20 border rounded-full pt-1 pr-3 pb-1 pl-3 gap-x-2 gap-y-2 items-center">
+                        <iconify-icon icon="lucide:sparkles" width="14"></iconify-icon>
+                        No entrevistas. Simulaciones reales antes del contacto humano.
+                    </div>
                     
                     <h1 class="text-5xl lg:text-7xl leading-[1.05] tracking-tight font-display font-medium animate-on-scroll text-white" style="animation-delay: 100ms;">
-                        Contrata con <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-violet-300">datos</span>,no con dudas.
+                        Analiza candidatos <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-violet-300">antes</span> de entrevistarlos.
                     </h1>
                     
                     <p class="text-lg max-w-lg leading-relaxed animate-on-scroll text-slate-400" style="animation-delay: 200ms;">
-                        Evalúa a tus candidatos de ventas con simulaciones de entrevista que generan feedback real, objetivo y al instante. Deja de adivinar quién vende mejor.
+                        Simulaciones de IA para evaluar habilidades reales en roles de cara al cliente. Mide comunicación, escucha activa y manejo de objeciones antes del primer contacto humano.
                     </p>
                     
                     <div class="flex flex-wrap gap-4 pt-2 animate-on-scroll" style="animation-delay: 300ms;">
@@ -97,13 +101,19 @@ document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe
                         </button>
                     </div>
                     
-                    <div class="pt-8 flex items-center gap-4 text-xs font-medium text-slate-500 animate-on-scroll" style="animation-delay: 400ms;">
-                        <div class="flex -space-x-2">
-                            <div class="w-8 h-8 rounded-full border-2 border-[#0B0F19] bg-slate-700"></div>
-                            <div class="w-8 h-8 rounded-full border-2 border-[#0B0F19] bg-slate-600"></div>
-                            <div class="w-8 h-8 rounded-full border-2 border-[#0B0F19] bg-slate-500"></div>
+                    <div class="pt-8 flex flex-wrap gap-8 text-sm font-medium animate-on-scroll" style="animation-delay: 400ms;">
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="lucide:check-circle-2" class="text-emerald-400" width="20"></iconify-icon>
+                            <span class="text-white">94% Precisión</span>
                         </div>
-                        <p>Validado por Hiring Managers de alto crecimiento</p>
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="lucide:clock" class="text-indigo-400" width="20"></iconify-icon>
+                            <span class="text-white">15h ahorradas / rol</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="lucide:shield" class="text-blue-400" width="20"></iconify-icon>
+                            <span class="text-white">GDPR Compliant</span>
+                        </div>
                     </div>
                 </div>
 
@@ -184,16 +194,19 @@ document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe
                 <div class="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center mb-8 text-red-400">
                     <iconify-icon icon="lucide:file-x-2" width="24"></iconify-icon>
                 </div>
-                <h3 class="text-3xl font-display font-medium mb-6 tracking-tight text-white">El problema:<br>El CV no vende.</h3>
+                <h3 class="text-3xl font-display font-medium mb-6 tracking-tight text-white">El problema:<br>La contratación tradicional está rota.</h3>
                 <p class="leading-relaxed mb-6 text-slate-400">
-                    Hoy inviertes horas entrevistando a candidatos que no están listos. El currículum impresiona, pero la realidad decepciona. El proceso es largo, subjetivo, y deja fuera al mejor talento.
+                    En la era de la IA, confiar en CVs estáticos y entrevistas subjetivas es un riesgo calculado. Los procesos manuales son lentos, propensos a sesgos, y a menudo ineficaces para predecir el rendimiento real.
                 </p>
                 <ul class="space-y-3">
                     <li class="flex items-center gap-3 text-sm text-slate-500">
-                        <iconify-icon icon="lucide:x" class="text-red-400"></iconify-icon> Sesgos inconscientes
+                        <iconify-icon icon="lucide:x" class="text-red-400"></iconify-icon> <span>El 78% de CVs contienen exageraciones</span>
                     </li>
                     <li class="flex items-center gap-3 text-sm text-slate-500">
-                        <iconify-icon icon="lucide:x" class="text-red-400"></iconify-icon> Horas perdidas en primeras rondas
+                        <iconify-icon icon="lucide:x" class="text-red-400"></iconify-icon> <span>Entrevistas telefónicas inconsistentes y sesgadas</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-slate-500">
+                        <iconify-icon icon="lucide:x" class="text-red-400"></iconify-icon> <span>Cuellos de botella manuales - pierdes top talent</span>
                     </li>
                 </ul>
             </div>
@@ -205,16 +218,19 @@ document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe
                 <div class="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center mb-8 relative z-10 text-indigo-400">
                     <iconify-icon icon="lucide:check-circle" width="24"></iconify-icon>
                 </div>
-                <h3 class="text-3xl font-display font-medium mb-6 tracking-tight relative z-10 text-white">La solución:<br>Simula. Evalúa. Decide.</h3>
+                <h3 class="text-3xl font-display font-medium mb-6 tracking-tight relative z-10 text-white">La solución:<br>Reemplaza la primera entrevista con IA.</h3>
                 <p class="leading-relaxed mb-6 relative z-10 text-indigo-200/70">
-                    MentrAI permite a tus candidatos vivir una conversación real de ventas. Tú recibes informes detallados con puntuaciones claras, sin sesgos ni suposiciones.
+                    MentrAI evalúa a miles de candidatos simultáneamente con simulaciones interactivas por voz. Analiza más de 20 puntos de datos: claridad, empatía, manejo de objeciones y cierre. Todo objetivo, medible y sin sesgos.
                 </p>
                 <ul class="space-y-3 relative z-10">
                     <li class="flex items-center gap-3 text-sm text-indigo-200">
-                        <iconify-icon icon="lucide:check" class="text-indigo-400"></iconify-icon> Datos comparables y objetivos
+                        <iconify-icon icon="lucide:check" class="text-indigo-400"></iconify-icon> <span>Velocidad y escala - evalúa a todos el mismo día</span>
                     </li>
                     <li class="flex items-center gap-3 text-sm text-indigo-200">
-                        <iconify-icon icon="lucide:check" class="text-indigo-400"></iconify-icon> Entrevista solo a los mejores
+                        <iconify-icon icon="lucide:check" class="text-indigo-400"></iconify-icon> <span>Evaluación basada en datos objetivos</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-indigo-200">
+                        <iconify-icon icon="lucide:check" class="text-indigo-400"></iconify-icon> <span>Mejor experiencia del candidato - 24/7</span>
                     </li>
                 </ul>
             </div>
@@ -224,9 +240,9 @@ document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe
         <section class="lg:px-12 pt-24 pr-6 pb-24 pl-6" id="benefits">
             <div class="text-center max-w-2xl mx-auto mb-16 animate-on-scroll">
                 <h2 class="text-3xl lg:text-4xl tracking-tight font-display font-medium mb-4 text-white">
-                    Diseñado para la velocidad.
+                    Datos profundos para eliminar la intuición del proceso.
                 </h2>
-                <p class="text-slate-400">Optimiza tu funnel de contratación con tecnología que trabaja por ti.</p>
+                <p class="text-slate-400">MentrAI analiza más de 20 puntos de datos en cada conversación para darte una imagen clara y cuantificable de las habilidades del candidato.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -235,9 +251,9 @@ document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe
                     <div class="mb-6 w-12 h-12 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors bg-slate-800/50">
                         <iconify-icon icon="lucide:clock" width="24" class="group-hover:text-indigo-400 text-slate-300"></iconify-icon>
                     </div>
-                    <h3 class="text-xl font-medium mb-3 text-white">Ahorro masivo de tiempo</h3>
+                    <h3 class="text-xl font-medium mb-3 text-white">Velocidad y Escala</h3>
                     <p class="text-sm leading-relaxed text-slate-400">
-                        Filtra candidatos automáticamente. Dedica tu tiempo a cerrar contrataciones, no a hacer screenings repetitivos.
+                        Evalúa a miles de candidatos simultáneamente. En lugar de semanas de llamadas telefónicas, invita a todos a completar un roleplay de IA el mismo día. Reduce drásticamente el Time-to-Hire.
                     </p>
                 </div>
 
@@ -246,9 +262,9 @@ document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe
                     <div class="mb-6 w-12 h-12 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors bg-slate-800/50">
                         <iconify-icon icon="lucide:zap" width="24" class="group-hover:text-indigo-400 text-slate-300"></iconify-icon>
                     </div>
-                    <h3 class="text-xl font-medium mb-3 text-white">Feedback Instantáneo</h3>
+                    <h3 class="text-xl font-medium mb-3 text-white">Evaluación Basada en Datos</h3>
                     <p class="text-sm leading-relaxed text-slate-400">
-                        Mejora la experiencia del candidato. Incluso si no avanzan, reciben insights valiosos sobre su desempeño al instante.
+                        El screening manual se basa en intuición. Nuestra IA usa métricas objetivas: tono de voz, claridad del mensaje, empatía demostrada y capacidad de resolución de problemas en tiempo real.
                     </p>
                 </div>
 
@@ -257,9 +273,9 @@ document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe
                     <div class="mb-6 w-12 h-12 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors bg-slate-800/50">
                         <iconify-icon icon="lucide:shield-check" width="24" class="group-hover:text-indigo-400 text-slate-300"></iconify-icon>
                     </div>
-                    <h3 class="text-xl font-medium mb-3 text-white">Decisiones sin sesgos</h3>
+                    <h3 class="text-xl font-medium mb-3 text-white">Mejor Experiencia del Candidato</h3>
                     <p class="text-sm leading-relaxed text-slate-400">
-                        Estandariza el proceso. Evalúa a todos con la misma vara y los mismos escenarios de venta complejos.
+                        Los candidatos odian esperar semanas por una respuesta. Con MentrAI demuestran sus habilidades inmediatamente, en cualquier momento, sin conflictos de agenda. Proceso más justo, transparente y rápido.
                     </p>
                 </div>
             </div>
@@ -383,6 +399,215 @@ document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe
             </div>
         </section>
 
+        <!-- Blog Section -->
+        <section class="py-24 px-6 lg:px-12" id="blog">
+            <div class="text-center mb-16 animate-on-scroll">
+                <span class="text-xs font-medium text-indigo-400 uppercase tracking-widest">📚 Blog</span>
+                <h2 class="text-4xl lg:text-5xl tracking-tight font-display font-medium mt-4 mb-4 text-white">
+                    Aprende sobre Ventas e IA
+                </h2>
+                <p class="text-lg text-slate-400 max-w-2xl mx-auto">
+                    Insights, estrategias y casos reales para transformar tu equipo de ventas con inteligencia artificial.
+                </p>
+            </div>
+
+            <!-- Blog Filters -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 animate-on-scroll">
+                <button class="px-4 py-2 rounded-full text-sm font-medium transition-all bg-indigo-600 text-white">Todos</button>
+                <button class="px-4 py-2 rounded-full text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700">IA Strategy</button>
+                <button class="px-4 py-2 rounded-full text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700">Sales Enablement</button>
+                <button class="px-4 py-2 rounded-full text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700">Productividad</button>
+                <button class="px-4 py-2 rounded-full text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700">Onboarding</button>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Article 1 -->
+                <article class="group bg-[#131825] rounded-2xl overflow-hidden border border-white/5 hover:border-indigo-500/30 transition-all duration-300 animate-on-scroll">
+                    <div class="h-48 bg-gradient-to-br from-indigo-900/40 to-purple-900/40 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1551434678-e076c223a692?w=600')] bg-cover bg-center opacity-20"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 bg-indigo-500/20 border border-indigo-500/30 rounded-full text-xs font-medium text-indigo-300">IA Strategy</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span>MentrAI Team</span>
+                            <span>•</span>
+                            <span>15 Dic 2025</span>
+                            <span>•</span>
+                            <span>5 min</span>
+                        </div>
+                        <h3 class="text-xl font-display font-medium text-white mb-3 group-hover:text-indigo-400 transition-colors">
+                            The Future of AI Hiring in 2026: Trends & Predictions
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                            Explora el crecimiento explosivo de la IA en contratación para 2026. Descubre cómo la contratación basada en habilidades está remodelando el reclutamiento.
+                        </p>
+                        <a href="https://mentrai.es/BlogPost?slug=future-ai-hiring-trends-2026" target="_blank" class="inline-flex items-center gap-2 text-sm font-medium text-indigo-400 hover:text-indigo-300 transition-colors">
+                            Leer artículo
+                            <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="group bg-[#131825] rounded-2xl overflow-hidden border border-white/5 hover:border-indigo-500/30 transition-all duration-300 animate-on-scroll" style="animation-delay: 100ms;">
+                    <div class="h-48 bg-gradient-to-br from-blue-900/40 to-indigo-900/40 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1560472355-536de3962603?w=600')] bg-cover bg-center opacity-20"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 bg-blue-500/20 border border-blue-500/30 rounded-full text-xs font-medium text-blue-300">IA Strategy</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span>MentrAI Team</span>
+                            <span>•</span>
+                            <span>15 Dic 2025</span>
+                            <span>•</span>
+                            <span>4 min</span>
+                        </div>
+                        <h3 class="text-xl font-display font-medium text-white mb-3 group-hover:text-indigo-400 transition-colors">
+                            AI Hiring Ethics & Regulation in 2025
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                            Navegando el complejo panorama de regulaciones de IA en contratación. Aprende sobre el EU AI Act, prevención de sesgos y cumplimiento ético.
+                        </p>
+                        <a href="https://mentrai.es/BlogPost?slug=ai-hiring-ethics-regulation-2025" target="_blank" class="inline-flex items-center gap-2 text-sm font-medium text-indigo-400 hover:text-indigo-300 transition-colors">
+                            Leer artículo
+                            <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="group bg-[#131825] rounded-2xl overflow-hidden border border-white/5 hover:border-indigo-500/30 transition-all duration-300 animate-on-scroll" style="animation-delay: 200ms;">
+                    <div class="h-48 bg-gradient-to-br from-emerald-900/40 to-teal-900/40 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600')] bg-cover bg-center opacity-20"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 bg-emerald-500/20 border border-emerald-500/30 rounded-full text-xs font-medium text-emerald-300">Sales Enablement</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span>MentrAI Team</span>
+                            <span>•</span>
+                            <span>20 Ene 2025</span>
+                            <span>•</span>
+                            <span>4 min</span>
+                        </div>
+                        <h3 class="text-xl font-display font-medium text-white mb-3 group-hover:text-indigo-400 transition-colors">
+                            Stop Hiring Good Interviewers, Start Hiring Top Performers
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                            Deja de caer en la "Ilusión de Entrevista". Una mala contratación cuesta el 30% del salario anual. Prueba habilidades reales antes de contratar.
+                        </p>
+                        <a href="https://mentrai.es/BlogPost?slug=stop-hiring-good-interviewers" target="_blank" class="inline-flex items-center gap-2 text-sm font-medium text-indigo-400 hover:text-indigo-300 transition-colors">
+                            Leer artículo
+                            <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 4 -->
+                <article class="group bg-[#131825] rounded-2xl overflow-hidden border border-white/5 hover:border-indigo-500/30 transition-all duration-300 animate-on-scroll" style="animation-delay: 300ms;">
+                    <div class="h-48 bg-gradient-to-br from-purple-900/40 to-pink-900/40 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=600')] bg-cover bg-center opacity-20"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 bg-purple-500/20 border border-purple-500/30 rounded-full text-xs font-medium text-purple-300">IA Strategy</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span>MentrAI Team</span>
+                            <span>•</span>
+                            <span>18 Ene 2025</span>
+                            <span>•</span>
+                            <span>4 min</span>
+                        </div>
+                        <h3 class="text-xl font-display font-medium text-white mb-3 group-hover:text-indigo-400 transition-colors">
+                            Unconscious Bias in Hiring: Why Blind CVs Aren't Enough
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                            Los equipos diversos rinden mejor, pero el sesgo inconsciente sigue siendo un obstáculo. Aprende cómo los roleplays de IA eliminan el sesgo.
+                        </p>
+                        <a href="https://mentrai.es/BlogPost?slug=unconscious-bias-hiring-ai" target="_blank" class="inline-flex items-center gap-2 text-sm font-medium text-indigo-400 hover:text-indigo-300 transition-colors">
+                            Leer artículo
+                            <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 5 -->
+                <article class="group bg-[#131825] rounded-2xl overflow-hidden border border-white/5 hover:border-indigo-500/30 transition-all duration-300 animate-on-scroll" style="animation-delay: 400ms;">
+                    <div class="h-48 bg-gradient-to-br from-orange-900/40 to-red-900/40 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600')] bg-cover bg-center opacity-20"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 bg-orange-500/20 border border-orange-500/30 rounded-full text-xs font-medium text-orange-300">Onboarding</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span>MentrAI Team</span>
+                            <span>•</span>
+                            <span>10 Ene 2025</span>
+                            <span>•</span>
+                            <span>6 min</span>
+                        </div>
+                        <h3 class="text-xl font-display font-medium text-white mb-3 group-hover:text-indigo-400 transition-colors">
+                            AI Roleplays: The Future of Onboarding
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                            Reduce el tiempo de ramp-up de tus vendedores con simulaciones realistas desde el día 1. La nueva era del onboarding ha llegado.
+                        </p>
+                        <a href="https://mentrai.es/BlogRoleplaysFuturoOnboarding" target="_blank" class="inline-flex items-center gap-2 text-sm font-medium text-indigo-400 hover:text-indigo-300 transition-colors">
+                            Leer artículo
+                            <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 6 -->
+                <article class="group bg-[#131825] rounded-2xl overflow-hidden border border-white/5 hover:border-indigo-500/30 transition-all duration-300 animate-on-scroll" style="animation-delay: 500ms;">
+                    <div class="h-48 bg-gradient-to-br from-cyan-900/40 to-blue-900/40 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600')] bg-cover bg-center opacity-20"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 bg-cyan-500/20 border border-cyan-500/30 rounded-full text-xs font-medium text-cyan-300">Productividad</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span>MentrAI Team</span>
+                            <span>•</span>
+                            <span>9 Ene 2025</span>
+                            <span>•</span>
+                            <span>7 min</span>
+                        </div>
+                        <h3 class="text-xl font-display font-medium text-white mb-3 group-hover:text-indigo-400 transition-colors">
+                            The New Era of Sales Training
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                            De roleplays estáticos a conversaciones reales con IA. Descubre cómo entrenar mejor a tu equipo con tecnología de vanguardia.
+                        </p>
+                        <a href="https://mentrai.es/BlogNuevaEraEntrenamientoComercial" target="_blank" class="inline-flex items-center gap-2 text-sm font-medium text-indigo-400 hover:text-indigo-300 transition-colors">
+                            Leer artículo
+                            <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- View All Button -->
+            <div class="text-center mt-12 animate-on-scroll">
+                <a href="https://mentrai.es/BlogHub" target="_blank" class="inline-flex items-center gap-2 px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-lg transition-colors">
+                    Ver todos los artículos
+                    <iconify-icon icon="lucide:external-link" width="18"></iconify-icon>
+                </a>
+            </div>
+        </section>
+
         <!-- CTA Section -->
         <section class="px-6 lg:px-6 pb-6">
             <div class="rounded-[2rem] p-12 lg:p-24 text-center relative overflow-hidden animate-on-scroll bg-indigo-600">
@@ -431,7 +656,7 @@ document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe
                     <h4 class="font-medium mb-4 text-sm text-white">Compañía</h4>
                     <ul class="space-y-2 text-sm text-slate-500">
                         <li><a href="#" class="transition-colors hover:text-indigo-400">Sobre nosotros</a></li>
-                        <li><a href="#" class="transition-colors hover:text-indigo-400">Blog</a></li>
+                        <li><a href="#blog" class="transition-colors hover:text-indigo-400">Blog</a></li>
                         
                     </ul>
                 </div>
@@ -455,4 +680,6 @@ document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe
 
     </div>
 
+    <!-- Connect to Backend -->
+    <script src="app.js"></script>
 </body></html>

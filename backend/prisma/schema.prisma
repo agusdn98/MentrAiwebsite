@@ -1,0 +1,122 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(RECRUITER)
+  company   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  candidates Candidate[]
+  demos      DemoRequest[]
+}
+
+model Candidate {
+  id        String   @id @default(uuid())
+  email     String
+  name      String
+  phone     String?
+  position  String   // SDR, AE, CSM
+  status    CandidateStatus @default(PENDING)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  simulations Simulation[]
+}
+
+model Simulation {
+  id          String   @id @default(uuid())
+  candidateId String
+  candidate   Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  
+  type        SimulationType // COLD_CALL, DISCOVERY, OBJECTION_HANDLING, CLOSING
+  status      SimulationStatus @default(NOT_STARTED)
+  
+  // Conversation data
+  transcript  Json?
+  
+  // Scores
+  overallScore      Float?
+  toneScore         Float?
+  listeningScore    Float?
+  objectionScore    Float?
+  closingScore      Float?
+  
+  // AI Analysis
+  aiSummary   String?
+  strengths   String[]
+  weaknesses  String[]
+  
+  startedAt   DateTime?
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model DemoRequest {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  company   String?
+  phone     String?
+  message   String?
+  status    DemoStatus @default(PENDING)
+  
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Role {
+  ADMIN
+  RECRUITER
+  VIEWER
+}
+
+enum CandidateStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  RECOMMENDED
+  REJECTED
+}
+
+enum SimulationType {
+  COLD_CALL
+  DISCOVERY
+  OBJECTION_HANDLING
+  CLOSING
+  FULL_CYCLE
+}
+
+enum SimulationStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+}
+
+enum DemoStatus {
+  PENDING
+  CONTACTED
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+}
