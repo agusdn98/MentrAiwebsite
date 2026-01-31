@@ -1,10 +1,12 @@
 // API Configuration
-const API_URL = 'http://localhost:5000/api';
+const API_URL = '/api';
 
 // Utility function for API calls
 async function apiCall(endpoint, method = 'GET', data = null) {
     const options = {
         method,
+        mode: 'cors',
+        credentials: 'include',
         headers: {
             'Content-Type': 'application/json',
         },
@@ -15,8 +17,11 @@ async function apiCall(endpoint, method = 'GET', data = null) {
     }
 
     try {
+        console.log('🔵 API Call:', method, `${API_URL}${endpoint}`);
         const response = await fetch(`${API_URL}${endpoint}`, options);
+        console.log('🟢 Response status:', response.status);
         const result = await response.json();
+        console.log('📦 Response data:', result);
         
         if (!response.ok) {
             throw new Error(result.error || 'Error en la solicitud');
@@ -24,7 +29,7 @@ async function apiCall(endpoint, method = 'GET', data = null) {
         
         return result;
     } catch (error) {
-        console.error('API Error:', error);
+        console.error('🔴 API Error:', error);
         throw error;
     }
 }
@@ -250,21 +255,39 @@ const categoryDisplayMap = {
 };
 
 async function loadBlogPosts(category = null) {
+    console.log('📚 Loading blog posts, category:', category);
     try {
         const endpoint = category ? `/blog?category=${category}` : '/blog';
         const result = await apiCall(endpoint);
+        console.log('✅ Blog posts loaded:', result);
         
-        if (result.success) {
+        if (result.success && result.data) {
+            console.log('📝 Found', result.data.length, 'posts');
             renderBlogPosts(result.data);
+        } else {
+            console.error('❌ No blog data in response');
         }
     } catch (error) {
-        console.error('Error loading blog posts:', error);
+        console.error('🔴 Error loading blog posts:', error);
+        const blogGrid = document.querySelector('#blog-grid');
+        if (blogGrid) {
+            blogGrid.innerHTML = `
+                <div class="col-span-full text-center py-12">
+                    <p class="text-red-400">Error al cargar los artículos. Por favor, verifica que el backend esté corriendo.</p>
+                    <p class="text-slate-500 text-sm mt-2">${error.message}</p>
+                </div>
+            `;
+        }
     }
 }
 
 function renderBlogPosts(posts) {
-    const blogGrid = document.querySelector('#blog .grid');
-    if (!blogGrid) return;
+    const blogGrid = document.querySelector('#blog-grid');
+    if (!blogGrid) {
+        console.error('Blog grid not found');
+        return;
+    }
+    console.log('Rendering', posts.length, 'blog posts');
 
     blogGrid.innerHTML = posts.map((post, index) => `
         <article class="group bg-[#131825] rounded-2xl overflow-hidden border border-white/5 hover:border-indigo-500/30 transition-all duration-300 animate-on-scroll" style="animation-delay: ${index * 100}ms;">

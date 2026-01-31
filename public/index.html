@@ -1,0 +1,829 @@
+<html lang="es" class="scroll-smooth"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MentrAI - Contrata con datos</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Inter', sans-serif; background-color: #020617; }
+.font-display { font-family: 'Plus Jakarta Sans', sans-serif !important; }
+::-webkit-scrollbar { width: 0px; background: transparent; }
+@keyframes animationIn {
+0% { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+.glass-panel {
+background: rgba(30, 41, 59, 0.4);
+backdrop-filter: blur(12px);
+border: 1px solid rgba(255, 255, 255, 0.08);
+}
+</style>
+<script>
+(function () {
+const style = document.createElement("style");
+style.textContent = `
+.animate-on-scroll { opacity: 0; animation-fill-mode: forwards; }
+.animate-on-scroll.animate { animation: animationIn 0.8s ease-out forwards; }
+`;
+document.head.appendChild(style);
+const observer = new IntersectionObserver((entries) => {
+entries.forEach((entry) => {
+if (entry.isIntersecting) {
+entry.target.classList.add("animate");
+observer.unobserve(entry.target);
+}
+});
+}, { threshold: 0.1 });
+document.addEventListener("DOMContentLoaded", () => {
+document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe(el));
+});
+})();
+</script><link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-roboto">.font-roboto { font-family: 'Roboto', sans-serif !important; }</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-montserrat">.font-montserrat { font-family: 'Montserrat', sans-serif !important; }</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-poppins">.font-poppins { font-family: 'Poppins', sans-serif !important; }</style><link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap"><style id="all-fonts-style-font-playfair">.font-playfair { font-family: 'Playfair Display', serif !important; }</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-instrument-serif">.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap"><style id="all-fonts-style-font-merriweather">.font-merriweather { font-family: 'Merriweather', serif !important; }</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-bricolage">.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-jakarta">.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-manrope">.font-manrope { font-family: 'Manrope', sans-serif !important; }</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-space-grotesk">.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-work-sans">.font-work-sans { font-family: 'Work Sans', sans-serif !important; }</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-pt-serif">.font-pt-serif { font-family: 'PT Serif', serif !important; }</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist-mono">.font-geist-mono { font-family: 'Geist Mono', monospace !important; }</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-space-mono">.font-space-mono { font-family: 'Space Mono', monospace !important; }</style><link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-quicksand">.font-quicksand { font-family: 'Quicksand', sans-serif !important; }</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-nunito">.font-nunito { font-family: 'Nunito', sans-serif !important; }</style><link id="all-fonts-link-font-newsreader" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&amp;display=swap"><style id="all-fonts-style-font-newsreader">.font-newsreader { font-family: 'Newsreader', serif !important; }</style><link id="all-fonts-link-font-google-sans-flex" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-google-sans-flex">.font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }</style><link id="all-fonts-link-font-oswald" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-oswald">.font-oswald { font-family: 'Oswald', sans-serif !important; }</style><link id="all-fonts-link-font-dm-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-dm-sans">.font-dm-sans { font-family: 'DM Sans', sans-serif !important; }</style><link id="all-fonts-link-font-cormorant" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-cormorant">.font-cormorant { font-family: 'Cormorant Garamond', serif !important; }</style></head>
+<body class="text-base antialiased selection:bg-indigo-500/30 selection:text-indigo-200 relative overflow-x-hidden text-slate-400">
+
+    <!-- Grid Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#818cf810_1px,transparent_1px),linear-gradient(to_bottom,#818cf810_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="w-full lg:max-w-[90rem] z-10 mx-auto relative lg:p-6 lg:space-y-0">
+
+        <!-- Sticky Navbar (Extracted from Header) -->
+        <nav class="flex lg:px-12 sticky top-0 z-50 bg-[#0B0F19]/90 w-full border-white/5 border-b lg:border-x lg:border-t lg:rounded-t-[2rem] pt-5 pr-6 pb-5 pl-6 backdrop-blur-xl items-center justify-between transition-all">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 flex items-center justify-center to-violet-600 text-white">
+                    <iconify-icon icon="lucide:bar-chart-2" width="18" stroke-width="1.5" class=""></iconify-icon>
+                </div>
+                <span class="text-lg font-medium text-white tracking-tight font-display">Mentrai</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="#how" class="transition-colors hover:text-white">Cómo funciona</a>
+                <a href="#benefits" class="transition-colors hover:text-white">Beneficios</a>
+                <a href="#use-cases" class="transition-colors hover:text-white">Casos de uso</a>
+                <a href="#blog" class="transition-colors hover:text-white">Blog</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" class="transition-colors hidden sm:block hover:text-indigo-400 text-sm font-medium text-white">Registrarse</a>
+                <button class="text-[#0B0F19] transition-all text-sm font-medium rounded-lg px-5 py-2.5 bg-white hover:bg-slate-200 shadow-[0_0_15px_-3px_rgba(255,255,255,0.3)]">
+                    Reservar demo
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Section (Modified) -->
+        <header class="min-h-[85vh] flex flex-col bg-[#0B0F19] rounded-none lg:rounded-b-[2rem] lg:rounded-t-none relative border-b lg:border-x lg:border-b lg:border-t-0 shadow-2xl border-white/5 overflow-hidden">
+            
+            <!-- Hero Content -->
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 z-20 px-6 lg:px-12 relative gap-16 items-center pt-12 pb-24">
+                <div class="space-y-8 max-w-2xl">
+                    <div class="inline-flex animate-on-scroll text-xs font-medium text-indigo-300 bg-indigo-500/10 border-indigo-500/20 border rounded-full pt-1 pr-3 pb-1 pl-3 gap-x-2 gap-y-2 items-center">
+                        <iconify-icon icon="lucide:sparkles" width="14"></iconify-icon>
+                        No entrevistas. Simulaciones reales antes del contacto humano.
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-7xl leading-[1.05] tracking-tight font-display font-medium animate-on-scroll text-white" style="animation-delay: 100ms;">
+                        Analiza candidatos <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-violet-300">antes</span> de entrevistarlos.
+                    </h1>
+                    
+                    <p class="text-lg max-w-lg leading-relaxed animate-on-scroll text-slate-400" style="animation-delay: 200ms;">
+                        Simulaciones de IA para evaluar habilidades reales en roles de cara al cliente. Mide comunicación, escucha activa y manejo de objeciones antes del primer contacto humano.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 pt-2 animate-on-scroll" style="animation-delay: 300ms;">
+                        <button class="hover:bg-indigo-500 transition-all font-medium rounded-lg px-8 py-4 shadow-[0_0_20px_-5px_rgba(99,102,241,0.4)] flex items-center gap-2 bg-indigo-600 text-white">
+                            Reservar demo
+                            <iconify-icon icon="lucide:arrow-right" width="18"></iconify-icon>
+                        </button>
+                        <button class="transition-colors px-6 py-4 font-medium flex items-center gap-2 text-slate-300 hover:text-white">
+                            <iconify-icon icon="lucide:play-circle" width="20"></iconify-icon>
+                            Ver cómo funciona
+                        </button>
+                    </div>
+                    
+                    <div class="pt-8 flex flex-wrap gap-8 text-sm font-medium animate-on-scroll" style="animation-delay: 400ms;">
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="lucide:check-circle-2" class="text-emerald-400" width="20"></iconify-icon>
+                            <span class="text-white">94% Precisión</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="lucide:clock" class="text-indigo-400" width="20"></iconify-icon>
+                            <span class="text-white">15h ahorradas / rol</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="lucide:shield" class="text-blue-400" width="20"></iconify-icon>
+                            <span class="text-white">GDPR Compliant</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abstract UI Visualization -->
+                <div class="relative w-full h-full min-h-[500px] flex items-center justify-center lg:justify-end animate-on-scroll" style="animation-delay: 300ms;">
+                    <!-- Glass Card -->
+                    <div class="relative w-full max-w-md bg-[#131825] border rounded-2xl shadow-2xl p-6 overflow-hidden border-slate-800">
+                        <!-- Header UI -->
+                        <div class="flex justify-between items-center mb-8 border-b pb-4 border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center bg-slate-800 text-slate-400">
+                                    <iconify-icon icon="lucide:user" width="20" class=""></iconify-icon>
+                                </div>
+                                <div class="">
+                                    <div class="text-sm font-medium text-white">Candidato #429</div>
+                                    <div class="text-xs text-slate-500">Role: Senior SDR</div>
+                                </div>
+                            </div>
+                            <div class="px-3 py-1 bg-emerald-500/10 text-xs rounded-full border border-emerald-500/20 font-medium text-emerald-400">Recomendado</div>
+                        </div>
+
+                        <!-- Analysis Grid -->
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div class="p-4 rounded-xl border bg-slate-900/50 border-slate-800">
+                                <div class="text-xs text-slate-500 mb-1">Manejo de Objeciones</div>
+                                <div class="text-2xl font-display font-medium text-white">92<span class="text-sm text-slate-600">/100</span></div>
+                                <div class="w-full h-1 mt-2 rounded-full overflow-hidden bg-slate-800">
+                                    <div class="bg-emerald-500 h-full w-[92%]"></div>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-xl border bg-slate-900/50 border-slate-800">
+                                <div class="text-xs text-slate-500 mb-1">Discovery</div>
+                                <div class="text-2xl font-display font-medium text-white">88<span class="text-sm text-slate-600">/100</span></div>
+                                <div class="w-full h-1 mt-2 rounded-full overflow-hidden bg-slate-800">
+                                    <div class="bg-indigo-500 h-full w-[88%]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Simulation Snippet -->
+                        <div class="space-y-4">
+                            <div class="flex gap-3">
+                                <div class="w-6 h-6 rounded bg-indigo-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <iconify-icon icon="lucide:bot" class="text-indigo-400" width="14"></iconify-icon>
+                                </div>
+                                <div class="p-3 rounded-lg rounded-tl-none text-sm w-[90%] border bg-slate-900/80 text-slate-300 border-slate-800/50">
+                                    "El cliente menciona que el precio es muy alto comparado con la competencia. ¿Cómo respondes?"
+                                </div>
+                            </div>
+                            <div class="flex gap-3 flex-row-reverse">
+                                <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0 mt-1 bg-slate-700">
+                                    <span class="text-[10px] text-white">C</span>
+                                </div>
+                                <div class="p-3 rounded-lg rounded-tr-none text-sm w-[90%] border border-indigo-500/20 bg-indigo-600/10 text-indigo-100">
+                                    "Entiendo perfectamente. Antes de hablar de números, ¿podríamos revisar cuánto les está costando actualmente el problema X que mencionaste?"
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Insight Toast -->
+                        <div class="absolute bottom-4 left-4 right-4 border p-3 rounded-lg flex items-start gap-3 shadow-xl transform translate-y-2 opacity-90 bg-slate-800 border-slate-700">
+                            <iconify-icon icon="lucide:check-circle-2" class="mt-0.5 text-emerald-400" width="16"></iconify-icon>
+                            <div class="">
+                                <p class="text-xs font-medium text-white">Excelente pivote a valor</p>
+                                <p class="text-[10px] text-slate-400">El candidato evitó justificar el precio y redirigió al ROI.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Section -->
+        <section class="py-16 px-6 lg:px-12 border-y border-white/5">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <div class="text-center animate-on-scroll">
+                    <div class="text-4xl lg:text-5xl font-display font-medium mb-2 text-white">500+</div>
+                    <p class="text-sm text-slate-500">Candidatos evaluados</p>
+                </div>
+                <div class="text-center animate-on-scroll" style="animation-delay: 100ms;">
+                    <div class="text-4xl lg:text-5xl font-display font-medium mb-2 text-white">10K+</div>
+                    <p class="text-sm text-slate-500">Simulaciones completadas</p>
+                </div>
+                <div class="text-center animate-on-scroll" style="animation-delay: 200ms;">
+                    <div class="text-4xl lg:text-5xl font-display font-medium mb-2 text-white">95%</div>
+                    <p class="text-sm text-slate-500">Precisión en predicción</p>
+                </div>
+                <div class="text-center animate-on-scroll" style="animation-delay: 300ms;">
+                    <div class="text-4xl lg:text-5xl font-display font-medium mb-2 text-white">48h</div>
+                    <p class="text-sm text-slate-500">Time-to-hire promedio</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem/Solution Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-1 px-0 lg:px-0 mt-4">
+            
+            <!-- Problem -->
+            <div class="bg-[#0f121a] lg:rounded-l-[2rem] lg:rounded-r-lg p-12 lg:p-20 border animate-on-scroll border-white/5">
+                <div class="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center mb-8 text-red-400">
+                    <iconify-icon icon="lucide:file-x-2" width="24"></iconify-icon>
+                </div>
+                <h3 class="text-3xl font-display font-medium mb-6 tracking-tight text-white">El problema:<br>La contratación tradicional está rota.</h3>
+                <p class="leading-relaxed mb-6 text-slate-400">
+                    En la era de la IA, confiar en CVs estáticos y entrevistas subjetivas es un riesgo calculado. Los procesos manuales son lentos, propensos a sesgos, y a menudo ineficaces para predecir el rendimiento real.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-3 text-sm text-slate-500">
+                        <iconify-icon icon="lucide:x" class="text-red-400"></iconify-icon> <span>El 78% de CVs contienen exageraciones</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-slate-500">
+                        <iconify-icon icon="lucide:x" class="text-red-400"></iconify-icon> <span>Entrevistas telefónicas inconsistentes y sesgadas</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-slate-500">
+                        <iconify-icon icon="lucide:x" class="text-red-400"></iconify-icon> <span>Cuellos de botella manuales - pierdes top talent</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Solution -->
+            <div class="lg:rounded-r-[2rem] lg:rounded-l-lg p-12 lg:p-20 border border-indigo-500/10 relative overflow-hidden animate-on-scroll bg-indigo-950/20">
+                <div class="absolute top-0 right-0 p-32 bg-indigo-500/10 blur-[100px] rounded-full"></div>
+                
+                <div class="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center mb-8 relative z-10 text-indigo-400">
+                    <iconify-icon icon="lucide:check-circle" width="24"></iconify-icon>
+                </div>
+                <h3 class="text-3xl font-display font-medium mb-6 tracking-tight relative z-10 text-white">La solución:<br>Reemplaza la primera entrevista con IA.</h3>
+                <p class="leading-relaxed mb-6 relative z-10 text-indigo-200/70">
+                    MentrAI evalúa a miles de candidatos simultáneamente con simulaciones interactivas por voz. Analiza más de 20 puntos de datos: claridad, empatía, manejo de objeciones y cierre. Todo objetivo, medible y sin sesgos.
+                </p>
+                <ul class="space-y-3 relative z-10">
+                    <li class="flex items-center gap-3 text-sm text-indigo-200">
+                        <iconify-icon icon="lucide:check" class="text-indigo-400"></iconify-icon> <span>Velocidad y escala - evalúa a todos el mismo día</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-indigo-200">
+                        <iconify-icon icon="lucide:check" class="text-indigo-400"></iconify-icon> <span>Evaluación basada en datos objetivos</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-indigo-200">
+                        <iconify-icon icon="lucide:check" class="text-indigo-400"></iconify-icon> <span>Mejor experiencia del candidato - 24/7</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Benefits Grid -->
+        <section class="lg:px-12 pt-24 pr-6 pb-24 pl-6" id="benefits">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-on-scroll">
+                <h2 class="text-3xl lg:text-4xl tracking-tight font-display font-medium mb-4 text-white">
+                    Datos profundos para eliminar la intuición del proceso.
+                </h2>
+                <p class="text-slate-400">MentrAI analiza más de 20 puntos de datos en cada conversación para darte una imagen clara y cuantificable de las habilidades del candidato.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Benefit 1 -->
+                <div class="group bg-[#131825] p-8 rounded-3xl border hover:border-indigo-500/30 transition-all duration-300 animate-on-scroll border-white/5">
+                    <div class="mb-6 w-12 h-12 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors bg-slate-800/50">
+                        <iconify-icon icon="lucide:clock" width="24" class="group-hover:text-indigo-400 text-slate-300"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium mb-3 text-white">Velocidad y Escala</h3>
+                    <p class="text-sm leading-relaxed text-slate-400">
+                        Evalúa a miles de candidatos simultáneamente. En lugar de semanas de llamadas telefónicas, invita a todos a completar un roleplay de IA el mismo día. Reduce drásticamente el Time-to-Hire.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="group bg-[#131825] p-8 rounded-3xl border hover:border-indigo-500/30 transition-all duration-300 animate-on-scroll border-white/5" style="animation-delay: 100ms;">
+                    <div class="mb-6 w-12 h-12 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors bg-slate-800/50">
+                        <iconify-icon icon="lucide:zap" width="24" class="group-hover:text-indigo-400 text-slate-300"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium mb-3 text-white">Evaluación Basada en Datos</h3>
+                    <p class="text-sm leading-relaxed text-slate-400">
+                        El screening manual se basa en intuición. Nuestra IA usa métricas objetivas: tono de voz, claridad del mensaje, empatía demostrada y capacidad de resolución de problemas en tiempo real.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="group bg-[#131825] p-8 rounded-3xl border hover:border-indigo-500/30 transition-all duration-300 animate-on-scroll border-white/5" style="animation-delay: 200ms;">
+                    <div class="mb-6 w-12 h-12 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors bg-slate-800/50">
+                        <iconify-icon icon="lucide:shield-check" width="24" class="group-hover:text-indigo-400 text-slate-300"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium mb-3 text-white">Mejor Experiencia del Candidato</h3>
+                    <p class="text-sm leading-relaxed text-slate-400">
+                        Los candidatos odian esperar semanas por una respuesta. Con MentrAI demuestran sus habilidades inmediatamente, en cualquier momento, sin conflictos de agenda. Proceso más justo, transparente y rápido.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEO Deep Dive: Por qué IA -->
+        <section class="py-24 px-6 lg:px-12 bg-gradient-to-b from-transparent to-indigo-950/10">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <span class="text-xs font-medium text-indigo-400 uppercase tracking-widest">Por qué IA</span>
+                    <h2 class="text-4xl lg:text-5xl tracking-tight font-display font-medium mt-4 mb-4 text-white">
+                        La IA no está aquí para reemplazarte.<br>Está aquí para multiplicarte.
+                    </h2>
+                </div>
+
+                <div class="space-y-12">
+                    <div class="bg-[#131825] rounded-2xl p-8 border border-white/5 animate-on-scroll">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:brain" class="text-indigo-400" width="24"></iconify-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-display font-medium mb-3 text-white">Objetividad a Escala</h3>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Un reclutador humano puede entrevistar a 5-10 candidatos por día, con variaciones en criterio según su estado de ánimo, sesgo inconsciente o fatiga. La IA evalúa a 1000 candidatos con los mismos estándares rigurosos, 24/7, sin degradación de calidad.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#131825] rounded-2xl p-8 border border-white/5 animate-on-scroll" style="animation-delay: 100ms;">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:target" class="text-emerald-400" width="24"></iconify-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-display font-medium mb-3 text-white">Predicción de Rendimiento Real</h3>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Los CVs predicen el pasado. Las entrevistas miden capacidad de hablar bien. Las simulaciones de IA predicen el futuro: ¿cómo se comportará este candidato ante un cliente real con objeciones reales en un día malo?
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#131825] rounded-2xl p-8 border border-white/5 animate-on-scroll" style="animation-delay: 200ms;">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:trending-up" class="text-cyan-400" width="24"></iconify-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-display font-medium mb-3 text-white">ROI Medible y Transparente</h3>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Cada simulación genera datos cuantificables: tasa de conversión en cierre, tiempo de respuesta, nivel de empatía demostrada. Ya no contratas por intuición, contratas por probabilidad de éxito respaldada por datos.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works (Steps) -->
+        <section class="border-y lg:px-12 border-white/5 px-6 py-12" id="how">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative gap-x-12 gap-y-12">
+                    <!-- Connector Line (Desktop) -->
+                    
+
+                    <!-- Step 1 -->
+                    <div class="relative pt-8 animate-on-scroll text-center md:text-left">
+                        <div class="w-8 h-8 rounded-full bg-[#0d1017] border border-indigo-500 text-indigo-500 flex items-center justify-center text-sm font-bold absolute top-8 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-0 -translate-y-1/2 z-10">1</div>
+                        <h4 class="font-medium text-lg mt-6 mb-2 text-white">Define el reto</h4>
+                        <p class="text-slate-500 text-sm">Configura el rol (SDR, AE) y las habilidades clave que quieres evaluar en la simulación.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="animate-on-scroll md:text-left text-center pt-8 relative" style="animation-delay: 150ms">
+                        <div class="w-8 h-8 rounded-full bg-[#0d1017] border flex items-center justify-center text-sm font-bold absolute top-8 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-0 -translate-y-1/2 z-10 border-slate-700 text-slate-400">2</div>
+                        <h4 class="font-medium text-lg mt-6 mb-2 text-white">Envía el enlace</h4>
+                        <p class="text-sm text-slate-500" style="">El candidato completa la entrevista simulada por voz o chat en el tiempo marcado. Sin coordinar agendas.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative pt-8 animate-on-scroll text-center md:text-left" style="animation-delay: 300ms;">
+                        <div class="w-8 h-8 rounded-full bg-[#0d1017] border flex items-center justify-center text-sm font-bold absolute top-8 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-0 -translate-y-1/2 z-10 border-slate-700 text-slate-400">3</div>
+                        <h4 class="font-medium text-lg mt-6 mb-2 text-white">Recibe el informe</h4>
+                        <p class="text-slate-500 text-sm">Visualiza métricas de soft skills, capacidad de negociación y cierre. Entrevista solo a los mejores.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Use Case Section -->
+        <section class="lg:px-12 pt-24 pr-6 pb-24 pl-6" id="use-cases">
+            <div class="bg-gradient-to-br to-[#0f121a] rounded-[2.5rem] p-8 lg:p-20 border relative overflow-hidden animate-on-scroll from-indigo-900/20 border-white/5">
+                <!-- Content -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+                    <div class="space-y-6">
+                        <span class="font-medium tracking-wide uppercase text-xs text-indigo-400">Caso de uso estrella</span>
+                        <h2 class="text-4xl lg:text-5xl tracking-tight font-display font-medium text-white">
+                            Construido para equipos de Ventas.
+                        </h2>
+                        <p class="text-lg leading-relaxed text-slate-300">
+                            Antes de hacer una sola llamada a un cliente real, sabrás si ese candidato puede vender. MentrAI simula conversaciones de prospección, discovery o resolución de objeciones.
+                        </p>
+                        <div class="flex flex-col gap-3 pt-4">
+                            <div class="flex items-center gap-3">
+                                <iconify-icon icon="lucide:check" class="text-emerald-400"></iconify-icon>
+                                <span class="text-slate-400">Evaluar Sales Development Reps (SDRs)</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <iconify-icon icon="lucide:check" class="text-emerald-400"></iconify-icon>
+                                <span class="text-slate-400">Evaluar Account Executives (AEs)</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <iconify-icon icon="lucide:check" class="text-emerald-400"></iconify-icon>
+                                <span class="text-slate-400">Evaluar Customer Success Managers</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Representation of a Scorecard -->
+                    <div class="bg-[#0B0F19] rounded-2xl border p-8 shadow-2xl transform lg:rotate-2 hover:rotate-0 transition-transform duration-500 border-slate-800">
+                        <div class="flex justify-between items-center mb-6">
+                            <h4 class="font-medium text-white">Resultados: Simulación Cold Call</h4>
+                            <span class="font-display text-xl font-medium text-emerald-400">A+</span>
+                        </div>
+                        <div class="space-y-6">
+                            <!-- Metric 1 -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-slate-400">Tono y Confianza</span>
+                                    <span class="text-white">9.5/10</span>
+                                </div>
+                                <div class="h-2 rounded-full overflow-hidden bg-slate-800">
+                                    <div class="h-full bg-indigo-500 w-[95%]"></div>
+                                </div>
+                            </div>
+                            <!-- Metric 2 -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-slate-400">Escucha Activa</span>
+                                    <span class="text-white">8.2/10</span>
+                                </div>
+                                <div class="h-2 rounded-full overflow-hidden bg-slate-800">
+                                    <div class="h-full bg-indigo-500 w-[82%]"></div>
+                                </div>
+                            </div>
+                            <!-- Metric 3 -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-slate-400">Cierre de Reunión</span>
+                                    <span class="text-white">10/10</span>
+                                </div>
+                                <div class="h-2 rounded-full overflow-hidden bg-slate-800">
+                                    <div class="h-full bg-emerald-500 w-[100%]"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-slate-800">
+                            <p class="text-xs text-slate-500 uppercase tracking-widest mb-2">AI Summary</p>
+                            <p class="text-sm italic text-slate-300">"El candidato demostró una resiliencia excepcional ante la objeción de 'no tengo presupuesto', logrando redirigir la conversación hacia el coste de inacción."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="py-24 px-6 lg:px-12">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <span class="text-xs font-medium text-indigo-400 uppercase tracking-widest">Comparación</span>
+                    <h2 class="text-4xl lg:text-5xl tracking-tight font-display font-medium mt-4 mb-4 text-white">
+                        MentrAI vs Métodos Tradicionales
+                    </h2>
+                    <p class="text-lg text-slate-400 max-w-2xl mx-auto">
+                        Descubre por qué las empresas líderes están abandonando procesos manuales.
+                    </p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10">
+                                <th class="text-left py-4 px-6 text-sm font-medium text-slate-500">Característica</th>
+                                <th class="text-center py-4 px-6 text-sm font-medium text-indigo-400">MentrAI</th>
+                                <th class="text-center py-4 px-6 text-sm font-medium text-slate-500">Entrevistas Telefónicas</th>
+                                <th class="text-center py-4 px-6 text-sm font-medium text-slate-500">Screening Manual</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5">
+                            <tr class="animate-on-scroll hover:bg-white/[0.02] transition-colors">
+                                <td class="py-4 px-6 text-sm text-slate-300">Velocidad de evaluación</td>
+                                <td class="py-4 px-6 text-center">
+                                    <span class="inline-flex items-center gap-1 text-emerald-400">
+                                        <iconify-icon icon="lucide:zap" width="16"></iconify-icon>
+                                        <span class="font-medium">Inmediata</span>
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6 text-center text-slate-500">2-3 días</td>
+                                <td class="py-4 px-6 text-center text-slate-500">1-2 semanas</td>
+                            </tr>
+                            <tr class="animate-on-scroll hover:bg-white/[0.02] transition-colors" style="animation-delay: 50ms;">
+                                <td class="py-4 px-6 text-sm text-slate-300">Candidatos simultáneos</td>
+                                <td class="py-4 px-6 text-center">
+                                    <span class="font-medium text-indigo-400">Ilimitados</span>
+                                </td>
+                                <td class="py-4 px-6 text-center text-slate-500">5-10/día</td>
+                                <td class="py-4 px-6 text-center text-slate-500">20-30/día</td>
+                            </tr>
+                            <tr class="animate-on-scroll hover:bg-white/[0.02] transition-colors" style="animation-delay: 100ms;">
+                                <td class="py-4 px-6 text-sm text-slate-300">Objetividad</td>
+                                <td class="py-4 px-6 text-center">
+                                    <span class="inline-flex items-center gap-1 text-emerald-400">
+                                        <iconify-icon icon="lucide:check-circle" width="16"></iconify-icon>
+                                        <span class="font-medium">100% datos</span>
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <iconify-icon icon="lucide:alert-circle" class="text-orange-400" width="16"></iconify-icon>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <iconify-icon icon="lucide:x-circle" class="text-red-400" width="16"></iconify-icon>
+                                </td>
+                            </tr>
+                            <tr class="animate-on-scroll hover:bg-white/[0.02] transition-colors" style="animation-delay: 150ms;">
+                                <td class="py-4 px-6 text-sm text-slate-300">Coste por evaluación</td>
+                                <td class="py-4 px-6 text-center">
+                                    <span class="font-medium text-emerald-400">€2-5</span>
+                                </td>
+                                <td class="py-4 px-6 text-center text-slate-500">€25-50</td>
+                                <td class="py-4 px-6 text-center text-slate-500">€15-30</td>
+                            </tr>
+                            <tr class="animate-on-scroll hover:bg-white/[0.02] transition-colors" style="animation-delay: 200ms;">
+                                <td class="py-4 px-6 text-sm text-slate-300">Experiencia candidato</td>
+                                <td class="py-4 px-6 text-center">
+                                    <span class="inline-flex items-center gap-1 text-emerald-400">
+                                        <iconify-icon icon="lucide:star" width="16"></iconify-icon>
+                                        <span class="font-medium">Excelente</span>
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6 text-center text-slate-500">Limitada</td>
+                                <td class="py-4 px-6 text-center text-slate-500">Básica</td>
+                            </tr>
+                            <tr class="animate-on-scroll hover:bg-white/[0.02] transition-colors" style="animation-delay: 250ms;">
+                                <td class="py-4 px-6 text-sm text-slate-300">Disponibilidad</td>
+                                <td class="py-4 px-6 text-center">
+                                    <span class="font-medium text-indigo-400">24/7</span>
+                                </td>
+                                <td class="py-4 px-6 text-center text-slate-500">Horario laboral</td>
+                                <td class="py-4 px-6 text-center text-slate-500">Horario laboral</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-12 text-center animate-on-scroll">
+                    <button class="inline-flex items-center gap-2 px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-lg transition-colors shadow-[0_0_20px_-5px_rgba(99,102,241,0.4)]">
+                        Comienza ahora
+                        <iconify-icon icon="lucide:arrow-right" width="18"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-24 px-6 lg:px-12 bg-gradient-to-b from-transparent to-slate-950/50">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <span class="text-xs font-medium text-indigo-400 uppercase tracking-widest">FAQ</span>
+                    <h2 class="text-4xl lg:text-5xl tracking-tight font-display font-medium mt-4 mb-4 text-white">
+                        Preguntas Frecuentes
+                    </h2>
+                </div>
+
+                <div class="space-y-6">
+                    <details class="group bg-[#131825] rounded-2xl border border-white/5 overflow-hidden animate-on-scroll">
+                        <summary class="px-8 py-6 cursor-pointer list-none flex justify-between items-center hover:bg-white/[0.02] transition-colors">
+                            <h3 class="text-lg font-medium text-white">¿Cómo funciona exactamente la simulación de IA?</h3>
+                            <iconify-icon icon="lucide:chevron-down" class="text-slate-400 group-open:rotate-180 transition-transform" width="20"></iconify-icon>
+                        </summary>
+                        <div class="px-8 pb-6 text-slate-400 leading-relaxed">
+                            El candidato recibe un enlace por email y completa una conversación por voz o chat con nuestra IA entrenada para simular clientes reales. La IA adapta su comportamiento según las respuestas del candidato, presentando objeciones típicas, preguntas difíciles y escenarios de negociación. Todo se graba y analiza en tiempo real, generando un informe detallado con más de 20 métricas de rendimiento.
+                        </div>
+                    </details>
+
+                    <details class="group bg-[#131825] rounded-2xl border border-white/5 overflow-hidden animate-on-scroll" style="animation-delay: 100ms;">
+                        <summary class="px-8 py-6 cursor-pointer list-none flex justify-between items-center hover:bg-white/[0.02] transition-colors">
+                            <h3 class="text-lg font-medium text-white">¿Qué pasa con los sesgos de la IA?</h3>
+                            <iconify-icon icon="lucide:chevron-down" class="text-slate-400 group-open:rotate-180 transition-transform" width="20"></iconify-icon>
+                        </summary>
+                        <div class="px-8 pb-6 text-slate-400 leading-relaxed">
+                            Nuestra IA no tiene acceso a información demográfica del candidato (edad, género, origen étnico) durante la evaluación. Solo analiza las palabras dichas, el tono de voz y la estructura de la conversación. Además, entrenamos nuestros modelos con datasets balanceados y auditamos regularmente los resultados para detectar cualquier patrón de sesgo. La IA es significativamente menos sesgada que entrevistadores humanos.
+                        </div>
+                    </details>
+
+                    <details class="group bg-[#131825] rounded-2xl border border-white/5 overflow-hidden animate-on-scroll" style="animation-delay: 200ms;">
+                        <summary class="px-8 py-6 cursor-pointer list-none flex justify-between items-center hover:bg-white/[0.02] transition-colors">
+                            <h3 class="text-lg font-medium text-white">¿Cuánto tiempo lleva implementar MentrAI?</h3>
+                            <iconify-icon icon="lucide:chevron-down" class="text-slate-400 group-open:rotate-180 transition-transform" width="20"></iconify-icon>
+                        </summary>
+                        <div class="px-8 pb-6 text-slate-400 leading-relaxed">
+                            Menos de 24 horas. Después de registrarte, nuestro equipo te ayuda a configurar tu primer roleplay (15 min). Defines el perfil del rol, las habilidades clave a evaluar y el tipo de conversación. Luego generas un enlace único y lo envías a tus candidatos. No requiere integraciones técnicas complejas ni cambios en tu ATS actual.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision / Future -->
+        <section class="py-16 px-6 lg:px-12 text-center">
+            <div class="max-w-2xl mx-auto animate-on-scroll">
+                <span class="text-xs font-medium text-slate-500 uppercase tracking-widest border px-3 py-1 rounded-full border-slate-800 bg-slate-900/50">Nuestra Visión</span>
+                <h2 class="text-3xl font-display font-medium mt-6 mb-4 text-white">Más allá de las ventas.</h2>
+                <p class="leading-relaxed text-slate-400">
+                    MentrAI nació de la colaboración directa con hiring managers del sector tecnológico. Hoy validamos vendedores, mañana ayudaremos a construir equipos de soporte y atención al cliente de clase mundial.
+                </p>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section class="py-24 px-6 lg:px-12" id="blog">
+            <div class="text-center mb-16 animate-on-scroll">
+                <span class="text-xs font-medium text-indigo-400 uppercase tracking-widest">📚 Blog</span>
+                <h2 class="text-4xl lg:text-5xl tracking-tight font-display font-medium mt-4 mb-4 text-white">
+                    Aprende sobre Ventas e IA
+                </h2>
+                <p class="text-lg text-slate-400 max-w-2xl mx-auto">
+                    Insights, estrategias y casos reales para transformar tu equipo de ventas con inteligencia artificial.
+                </p>
+            </div>
+
+            <!-- Blog Filters -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 animate-on-scroll">
+                <button class="px-4 py-2 rounded-full text-sm font-medium transition-all bg-indigo-600 text-white">Todos</button>
+                <button class="px-4 py-2 rounded-full text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700">AI Strategy</button>
+                <button class="px-4 py-2 rounded-full text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700">Best Practices</button>
+                <button class="px-4 py-2 rounded-full text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700">Product Updates</button>
+                <button class="px-4 py-2 rounded-full text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700">Case Studies</button>
+                <button class="px-4 py-2 rounded-full text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700">Insights</button>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="blog-grid">
+                <!-- Blog posts will be loaded dynamically from API -->
+            </div>
+
+            <!-- View All Button -->
+            <div class="text-center mt-12 animate-on-scroll">
+                <button onclick="loadBlogPosts()" class="inline-flex items-center gap-2 px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-lg transition-colors">
+                    Actualizar artículos
+                    <iconify-icon icon="lucide:refresh-cw" width="18"></iconify-icon>
+                </button>
+            </div>
+        </section>
+
+        <!-- Waitlist Section -->
+        <section class="py-24 px-6 lg:px-12" id="waitlist">
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-gradient-to-br from-indigo-900/40 to-purple-900/40 rounded-[2rem] p-12 border border-indigo-500/20 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl"></div>
+                    
+                    <div class="relative z-10 text-center mb-8">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-500/20 border border-indigo-500/30 rounded-full text-sm font-medium text-indigo-300 mb-6">
+                            <iconify-icon icon="lucide:users" width="16"></iconify-icon>
+                            <span>+247 empresas en lista de espera</span>
+                        </div>
+                        <h2 class="text-3xl lg:text-4xl font-display font-medium mb-4 text-white">
+                            Acceso Anticipado
+                        </h2>
+                        <p class="text-indigo-200/70 leading-relaxed">
+                            Únete a las primeras empresas en transformar su proceso de contratación con IA.
+                        </p>
+                    </div>
+
+                    <form class="space-y-4 relative z-10" id="waitlist-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input 
+                                type="text" 
+                                name="name"
+                                placeholder="Nombre" 
+                                required
+                                class="px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder:text-indigo-300/50 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+                            />
+                            <input 
+                                type="email" 
+                                name="email"
+                                placeholder="Email corporativo" 
+                                required
+                                class="px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder:text-indigo-300/50 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+                            />
+                        </div>
+                        <input 
+                            type="text" 
+                            name="company"
+                            placeholder="Empresa" 
+                            required
+                            class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder:text-indigo-300/50 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+                        />
+                        <select 
+                            name="teamSize"
+                            required
+                            class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+                        >
+                            <option value="" class="bg-slate-900">Tamaño de equipo</option>
+                            <option value="1-10" class="bg-slate-900">1-10 empleados</option>
+                            <option value="11-50" class="bg-slate-900">11-50 empleados</option>
+                            <option value="51-200" class="bg-slate-900">51-200 empleados</option>
+                            <option value="200+" class="bg-slate-900">200+ empleados</option>
+                        </select>
+                        <button 
+                            type="submit"
+                            class="w-full px-6 py-4 bg-white text-indigo-600 font-medium rounded-lg hover:bg-slate-100 transition-colors shadow-xl"
+                        >
+                            Unirse a la lista de espera
+                        </button>
+                        <p class="text-xs text-indigo-200/50 text-center">
+                            Te contactaremos en menos de 48h con acceso prioritario.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEO Footer Content -->
+        <section class="py-16 px-6 lg:px-12 bg-slate-950/50">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-display font-medium text-white">¿Por qué MentrAI es el futuro de la contratación?</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            La contratación tradicional se basa en CVs, que son documentos estáticos del pasado, y entrevistas telefónicas, que dependen de la habilidad del candidato para venderse a sí mismo, no para vender tu producto. MentrAI revoluciona este proceso al simular conversaciones reales con clientes antes del primer contacto humano.
+                        </p>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Nuestra plataforma de roleplay con IA permite evaluar a cientos de candidatos simultáneamente en escenarios de cold calling, discovery calls, manejo de objeciones y cierre de ventas. Todo esto con métricas objetivas y datos cuantificables que predicen el rendimiento real mejor que cualquier entrevista tradicional.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-display font-medium text-white">Casos de uso principales</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            <strong class="text-white">Para equipos de Sales:</strong> Evalúa SDRs (Sales Development Representatives), AEs (Account Executives) y CSMs (Customer Success Managers) en situaciones de alta presión. Mide su capacidad de escucha activa, manejo de objeciones complejas y cierre efectivo.
+                        </p>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            <strong class="text-white">Para departamentos de RRHH:</strong> Reduce el time-to-hire de semanas a días. Elimina sesgos inconscientes del proceso. Proporciona informes detallados con evidencia objetiva para justificar decisiones de contratación ante stakeholders.
+                        </p>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            <strong class="text-white">Para startups en crecimiento:</strong> Escala tu proceso de contratación sin aumentar el headcount del equipo de recruiting. Mantén la calidad mientras evalúas 10x más candidatos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="px-6 lg:px-6 pb-6">
+            <div class="rounded-[2rem] p-12 lg:p-24 text-center relative overflow-hidden animate-on-scroll bg-indigo-600">
+                <!-- Abstract circles -->
+                <div class="absolute top-0 left-0 w-64 h-64 rounded-full mix-blend-overlay filter blur-3xl opacity-20 -translate-x-1/2 -translate-y-1/2 bg-indigo-400"></div>
+                <div class="absolute bottom-0 right-0 w-64 h-64 rounded-full mix-blend-overlay filter blur-3xl opacity-20 translate-x-1/2 translate-y-1/2 bg-purple-400"></div>
+                
+                <div class="relative z-10 max-w-2xl mx-auto space-y-8">
+                    <h2 class="text-4xl lg:text-5xl tracking-tight font-display font-medium text-white">
+                        ¿Listo para dejar de adivinar?
+                    </h2>
+                    <p class="text-lg text-indigo-100">
+                        Únete a las empresas que contratan con certeza. Simula tu próxima contratación con MentrAI hoy mismo.
+                    </p>
+                    <div class="flex justify-center gap-4">
+                        <button class="transition-colors text-base font-medium rounded-full px-8 py-4 shadow-xl bg-white text-indigo-600 hover:bg-slate-100">
+                            Reservar demo
+                        </button>
+                    </div>
+                    <p class="text-sm opacity-70 text-indigo-200">No requiere tarjeta de crédito para empezar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t pt-16 pb-8 px-6 lg:px-12 bg-[#0B0F19] border-white/5">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" class="text-white" style="" data-icon-set="lucide" data-lucide="bar-chart-2"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 21v-6m7 6V3m7 18V9"></path></svg>
+                        <span class="font-display font-medium text-white">MentrAI</span>
+                    </div>
+                    <p class="text-sm text-slate-500">
+                        Inteligencia artificial para equipos de RRHH que exigen datos, no intuición.
+                    </p>
+                </div>
+                <div class="">
+                    <h4 class="font-medium mb-4 text-sm text-white">Producto</h4>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li class=""><a href="#" class="transition-colors hover:text-indigo-400">Simulaciones</a></li>
+                        <li class=""><a href="#" class="transition-colors hover:text-indigo-400">Analytics</a></li>
+                        
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4 text-sm text-white">Compañía</h4>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li><a href="#" class="transition-colors hover:text-indigo-400">Sobre nosotros</a></li>
+                        <li><a href="#blog" class="transition-colors hover:text-indigo-400">Blog</a></li>
+                        
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4 text-sm text-white">Legal</h4>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li><a href="#" class="transition-colors hover:text-indigo-400">Privacidad</a></li>
+                        <li><a href="#" class="transition-colors hover:text-indigo-400">Términos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs border-white/5 text-slate-600">
+                <p>© 2024 MentrAI Inc. Todos los derechos reservados.</p>
+                <div class="flex gap-4">
+                    <iconify-icon icon="lucide:twitter" width="16" class="cursor-pointer transition-colors hover:text-white"></iconify-icon>
+                    <iconify-icon icon="lucide:linkedin" width="16" class="cursor-pointer transition-colors hover:text-white"></iconify-icon>
+                    <iconify-icon icon="lucide:github" width="16" class="cursor-pointer transition-colors hover:text-white"></iconify-icon>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Connect to Backend -->
+    <script src="app.js"></script>
+</body></html>
