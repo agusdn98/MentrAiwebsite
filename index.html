@@ -1,0 +1,458 @@
+<html lang="es" class="scroll-smooth"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MentrAI - Contrata con datos</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Inter', sans-serif; background-color: #020617; }
+.font-display { font-family: 'Plus Jakarta Sans', sans-serif !important; }
+::-webkit-scrollbar { width: 0px; background: transparent; }
+@keyframes animationIn {
+0% { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+.glass-panel {
+background: rgba(30, 41, 59, 0.4);
+backdrop-filter: blur(12px);
+border: 1px solid rgba(255, 255, 255, 0.08);
+}
+</style>
+<script>
+(function () {
+const style = document.createElement("style");
+style.textContent = `
+.animate-on-scroll { opacity: 0; animation-fill-mode: forwards; }
+.animate-on-scroll.animate { animation: animationIn 0.8s ease-out forwards; }
+`;
+document.head.appendChild(style);
+const observer = new IntersectionObserver((entries) => {
+entries.forEach((entry) => {
+if (entry.isIntersecting) {
+entry.target.classList.add("animate");
+observer.unobserve(entry.target);
+}
+});
+}, { threshold: 0.1 });
+document.addEventListener("DOMContentLoaded", () => {
+document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe(el));
+});
+})();
+</script><link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-roboto">.font-roboto { font-family: 'Roboto', sans-serif !important; }</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-montserrat">.font-montserrat { font-family: 'Montserrat', sans-serif !important; }</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-poppins">.font-poppins { font-family: 'Poppins', sans-serif !important; }</style><link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap"><style id="all-fonts-style-font-playfair">.font-playfair { font-family: 'Playfair Display', serif !important; }</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-instrument-serif">.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap"><style id="all-fonts-style-font-merriweather">.font-merriweather { font-family: 'Merriweather', serif !important; }</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-bricolage">.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-jakarta">.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-manrope">.font-manrope { font-family: 'Manrope', sans-serif !important; }</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-space-grotesk">.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-work-sans">.font-work-sans { font-family: 'Work Sans', sans-serif !important; }</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-pt-serif">.font-pt-serif { font-family: 'PT Serif', serif !important; }</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist-mono">.font-geist-mono { font-family: 'Geist Mono', monospace !important; }</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-space-mono">.font-space-mono { font-family: 'Space Mono', monospace !important; }</style><link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-quicksand">.font-quicksand { font-family: 'Quicksand', sans-serif !important; }</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-nunito">.font-nunito { font-family: 'Nunito', sans-serif !important; }</style><link id="all-fonts-link-font-newsreader" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&amp;display=swap"><style id="all-fonts-style-font-newsreader">.font-newsreader { font-family: 'Newsreader', serif !important; }</style><link id="all-fonts-link-font-google-sans-flex" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-google-sans-flex">.font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }</style><link id="all-fonts-link-font-oswald" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-oswald">.font-oswald { font-family: 'Oswald', sans-serif !important; }</style><link id="all-fonts-link-font-dm-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-dm-sans">.font-dm-sans { font-family: 'DM Sans', sans-serif !important; }</style><link id="all-fonts-link-font-cormorant" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-cormorant">.font-cormorant { font-family: 'Cormorant Garamond', serif !important; }</style></head>
+<body class="text-base antialiased selection:bg-indigo-500/30 selection:text-indigo-200 relative overflow-x-hidden text-slate-400">
+
+    <!-- Grid Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#818cf810_1px,transparent_1px),linear-gradient(to_bottom,#818cf810_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="w-full lg:max-w-[90rem] z-10 mx-auto relative lg:p-6 lg:space-y-0">
+
+        <!-- Sticky Navbar (Extracted from Header) -->
+        <nav class="flex lg:px-12 sticky top-0 z-50 bg-[#0B0F19]/90 w-full border-white/5 border-b lg:border-x lg:border-t lg:rounded-t-[2rem] pt-5 pr-6 pb-5 pl-6 backdrop-blur-xl items-center justify-between transition-all">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 flex items-center justify-center to-violet-600 text-white">
+                    <iconify-icon icon="lucide:bar-chart-2" width="18" stroke-width="1.5" class=""></iconify-icon>
+                </div>
+                <span class="text-lg font-medium text-white tracking-tight font-display">Mentrai</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="#how" class="transition-colors hover:text-white">Cómo funciona</a>
+                <a href="#benefits" class="transition-colors hover:text-white">Beneficios</a>
+                <a href="#use-cases" class="transition-colors hover:text-white">Casos de uso</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" class="transition-colors hidden sm:block hover:text-indigo-400 text-sm font-medium text-white">Registrarse</a>
+                <button class="text-[#0B0F19] transition-all text-sm font-medium rounded-lg px-5 py-2.5 bg-white hover:bg-slate-200 shadow-[0_0_15px_-3px_rgba(255,255,255,0.3)]">
+                    Reservar demo
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Section (Modified) -->
+        <header class="min-h-[85vh] flex flex-col bg-[#0B0F19] rounded-none lg:rounded-b-[2rem] lg:rounded-t-none relative border-b lg:border-x lg:border-b lg:border-t-0 shadow-2xl border-white/5 overflow-hidden">
+            
+            <!-- Hero Content -->
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 z-20 px-6 lg:px-12 relative gap-16 items-center pt-12 pb-24">
+                <div class="space-y-8 max-w-2xl">
+                    <div class="inline-flex animate-on-scroll text-xs font-medium text-indigo-300 bg-indigo-500/10 border-indigo-500/20 border rounded-full pt-1 pr-3 pb-1 pl-3 gap-x-2 gap-y-2 items-center">Simulaciones X Customer Success</div>
+                    
+                    <h1 class="text-5xl lg:text-7xl leading-[1.05] tracking-tight font-display font-medium animate-on-scroll text-white" style="animation-delay: 100ms;">
+                        Contrata con <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-violet-300">datos</span>,no con dudas.
+                    </h1>
+                    
+                    <p class="text-lg max-w-lg leading-relaxed animate-on-scroll text-slate-400" style="animation-delay: 200ms;">
+                        Evalúa a tus candidatos de ventas con simulaciones de entrevista que generan feedback real, objetivo y al instante. Deja de adivinar quién vende mejor.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 pt-2 animate-on-scroll" style="animation-delay: 300ms;">
+                        <button class="hover:bg-indigo-500 transition-all font-medium rounded-lg px-8 py-4 shadow-[0_0_20px_-5px_rgba(99,102,241,0.4)] flex items-center gap-2 bg-indigo-600 text-white">
+                            Reservar demo
+                            <iconify-icon icon="lucide:arrow-right" width="18"></iconify-icon>
+                        </button>
+                        <button class="transition-colors px-6 py-4 font-medium flex items-center gap-2 text-slate-300 hover:text-white">
+                            <iconify-icon icon="lucide:play-circle" width="20"></iconify-icon>
+                            Ver cómo funciona
+                        </button>
+                    </div>
+                    
+                    <div class="pt-8 flex items-center gap-4 text-xs font-medium text-slate-500 animate-on-scroll" style="animation-delay: 400ms;">
+                        <div class="flex -space-x-2">
+                            <div class="w-8 h-8 rounded-full border-2 border-[#0B0F19] bg-slate-700"></div>
+                            <div class="w-8 h-8 rounded-full border-2 border-[#0B0F19] bg-slate-600"></div>
+                            <div class="w-8 h-8 rounded-full border-2 border-[#0B0F19] bg-slate-500"></div>
+                        </div>
+                        <p>Validado por Hiring Managers de alto crecimiento</p>
+                    </div>
+                </div>
+
+                <!-- Abstract UI Visualization -->
+                <div class="relative w-full h-full min-h-[500px] flex items-center justify-center lg:justify-end animate-on-scroll" style="animation-delay: 300ms;">
+                    <!-- Glass Card -->
+                    <div class="relative w-full max-w-md bg-[#131825] border rounded-2xl shadow-2xl p-6 overflow-hidden border-slate-800">
+                        <!-- Header UI -->
+                        <div class="flex justify-between items-center mb-8 border-b pb-4 border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center bg-slate-800 text-slate-400">
+                                    <iconify-icon icon="lucide:user" width="20" class=""></iconify-icon>
+                                </div>
+                                <div class="">
+                                    <div class="text-sm font-medium text-white">Candidato #429</div>
+                                    <div class="text-xs text-slate-500">Role: Senior SDR</div>
+                                </div>
+                            </div>
+                            <div class="px-3 py-1 bg-emerald-500/10 text-xs rounded-full border border-emerald-500/20 font-medium text-emerald-400">Recomendado</div>
+                        </div>
+
+                        <!-- Analysis Grid -->
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div class="p-4 rounded-xl border bg-slate-900/50 border-slate-800">
+                                <div class="text-xs text-slate-500 mb-1">Manejo de Objeciones</div>
+                                <div class="text-2xl font-display font-medium text-white">92<span class="text-sm text-slate-600">/100</span></div>
+                                <div class="w-full h-1 mt-2 rounded-full overflow-hidden bg-slate-800">
+                                    <div class="bg-emerald-500 h-full w-[92%]"></div>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-xl border bg-slate-900/50 border-slate-800">
+                                <div class="text-xs text-slate-500 mb-1">Discovery</div>
+                                <div class="text-2xl font-display font-medium text-white">88<span class="text-sm text-slate-600">/100</span></div>
+                                <div class="w-full h-1 mt-2 rounded-full overflow-hidden bg-slate-800">
+                                    <div class="bg-indigo-500 h-full w-[88%]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Simulation Snippet -->
+                        <div class="space-y-4">
+                            <div class="flex gap-3">
+                                <div class="w-6 h-6 rounded bg-indigo-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <iconify-icon icon="lucide:bot" class="text-indigo-400" width="14"></iconify-icon>
+                                </div>
+                                <div class="p-3 rounded-lg rounded-tl-none text-sm w-[90%] border bg-slate-900/80 text-slate-300 border-slate-800/50">
+                                    "El cliente menciona que el precio es muy alto comparado con la competencia. ¿Cómo respondes?"
+                                </div>
+                            </div>
+                            <div class="flex gap-3 flex-row-reverse">
+                                <div class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0 mt-1 bg-slate-700">
+                                    <span class="text-[10px] text-white">C</span>
+                                </div>
+                                <div class="p-3 rounded-lg rounded-tr-none text-sm w-[90%] border border-indigo-500/20 bg-indigo-600/10 text-indigo-100">
+                                    "Entiendo perfectamente. Antes de hablar de números, ¿podríamos revisar cuánto les está costando actualmente el problema X que mencionaste?"
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Insight Toast -->
+                        <div class="absolute bottom-4 left-4 right-4 border p-3 rounded-lg flex items-start gap-3 shadow-xl transform translate-y-2 opacity-90 bg-slate-800 border-slate-700">
+                            <iconify-icon icon="lucide:check-circle-2" class="mt-0.5 text-emerald-400" width="16"></iconify-icon>
+                            <div class="">
+                                <p class="text-xs font-medium text-white">Excelente pivote a valor</p>
+                                <p class="text-[10px] text-slate-400">El candidato evitó justificar el precio y redirigió al ROI.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Problem/Solution Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-1 px-0 lg:px-0 mt-4">
+            
+            <!-- Problem -->
+            <div class="bg-[#0f121a] lg:rounded-l-[2rem] lg:rounded-r-lg p-12 lg:p-20 border animate-on-scroll border-white/5">
+                <div class="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center mb-8 text-red-400">
+                    <iconify-icon icon="lucide:file-x-2" width="24"></iconify-icon>
+                </div>
+                <h3 class="text-3xl font-display font-medium mb-6 tracking-tight text-white">El problema:<br>El CV no vende.</h3>
+                <p class="leading-relaxed mb-6 text-slate-400">
+                    Hoy inviertes horas entrevistando a candidatos que no están listos. El currículum impresiona, pero la realidad decepciona. El proceso es largo, subjetivo, y deja fuera al mejor talento.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-3 text-sm text-slate-500">
+                        <iconify-icon icon="lucide:x" class="text-red-400"></iconify-icon> Sesgos inconscientes
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-slate-500">
+                        <iconify-icon icon="lucide:x" class="text-red-400"></iconify-icon> Horas perdidas en primeras rondas
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Solution -->
+            <div class="lg:rounded-r-[2rem] lg:rounded-l-lg p-12 lg:p-20 border border-indigo-500/10 relative overflow-hidden animate-on-scroll bg-indigo-950/20">
+                <div class="absolute top-0 right-0 p-32 bg-indigo-500/10 blur-[100px] rounded-full"></div>
+                
+                <div class="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center mb-8 relative z-10 text-indigo-400">
+                    <iconify-icon icon="lucide:check-circle" width="24"></iconify-icon>
+                </div>
+                <h3 class="text-3xl font-display font-medium mb-6 tracking-tight relative z-10 text-white">La solución:<br>Simula. Evalúa. Decide.</h3>
+                <p class="leading-relaxed mb-6 relative z-10 text-indigo-200/70">
+                    MentrAI permite a tus candidatos vivir una conversación real de ventas. Tú recibes informes detallados con puntuaciones claras, sin sesgos ni suposiciones.
+                </p>
+                <ul class="space-y-3 relative z-10">
+                    <li class="flex items-center gap-3 text-sm text-indigo-200">
+                        <iconify-icon icon="lucide:check" class="text-indigo-400"></iconify-icon> Datos comparables y objetivos
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-indigo-200">
+                        <iconify-icon icon="lucide:check" class="text-indigo-400"></iconify-icon> Entrevista solo a los mejores
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Benefits Grid -->
+        <section class="lg:px-12 pt-24 pr-6 pb-24 pl-6" id="benefits">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-on-scroll">
+                <h2 class="text-3xl lg:text-4xl tracking-tight font-display font-medium mb-4 text-white">
+                    Diseñado para la velocidad.
+                </h2>
+                <p class="text-slate-400">Optimiza tu funnel de contratación con tecnología que trabaja por ti.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Benefit 1 -->
+                <div class="group bg-[#131825] p-8 rounded-3xl border hover:border-indigo-500/30 transition-all duration-300 animate-on-scroll border-white/5">
+                    <div class="mb-6 w-12 h-12 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors bg-slate-800/50">
+                        <iconify-icon icon="lucide:clock" width="24" class="group-hover:text-indigo-400 text-slate-300"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium mb-3 text-white">Ahorro masivo de tiempo</h3>
+                    <p class="text-sm leading-relaxed text-slate-400">
+                        Filtra candidatos automáticamente. Dedica tu tiempo a cerrar contrataciones, no a hacer screenings repetitivos.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="group bg-[#131825] p-8 rounded-3xl border hover:border-indigo-500/30 transition-all duration-300 animate-on-scroll border-white/5" style="animation-delay: 100ms;">
+                    <div class="mb-6 w-12 h-12 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors bg-slate-800/50">
+                        <iconify-icon icon="lucide:zap" width="24" class="group-hover:text-indigo-400 text-slate-300"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium mb-3 text-white">Feedback Instantáneo</h3>
+                    <p class="text-sm leading-relaxed text-slate-400">
+                        Mejora la experiencia del candidato. Incluso si no avanzan, reciben insights valiosos sobre su desempeño al instante.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="group bg-[#131825] p-8 rounded-3xl border hover:border-indigo-500/30 transition-all duration-300 animate-on-scroll border-white/5" style="animation-delay: 200ms;">
+                    <div class="mb-6 w-12 h-12 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors bg-slate-800/50">
+                        <iconify-icon icon="lucide:shield-check" width="24" class="group-hover:text-indigo-400 text-slate-300"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium mb-3 text-white">Decisiones sin sesgos</h3>
+                    <p class="text-sm leading-relaxed text-slate-400">
+                        Estandariza el proceso. Evalúa a todos con la misma vara y los mismos escenarios de venta complejos.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works (Steps) -->
+        <section class="border-y lg:px-12 border-white/5 px-6 py-12" id="how">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative gap-x-12 gap-y-12">
+                    <!-- Connector Line (Desktop) -->
+                    
+
+                    <!-- Step 1 -->
+                    <div class="relative pt-8 animate-on-scroll text-center md:text-left">
+                        <div class="w-8 h-8 rounded-full bg-[#0d1017] border border-indigo-500 text-indigo-500 flex items-center justify-center text-sm font-bold absolute top-8 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-0 -translate-y-1/2 z-10">1</div>
+                        <h4 class="font-medium text-lg mt-6 mb-2 text-white">Define el reto</h4>
+                        <p class="text-slate-500 text-sm">Configura el rol (SDR, AE) y las habilidades clave que quieres evaluar en la simulación.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="animate-on-scroll md:text-left text-center pt-8 relative" style="animation-delay: 150ms">
+                        <div class="w-8 h-8 rounded-full bg-[#0d1017] border flex items-center justify-center text-sm font-bold absolute top-8 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-0 -translate-y-1/2 z-10 border-slate-700 text-slate-400">2</div>
+                        <h4 class="font-medium text-lg mt-6 mb-2 text-white">Envía el enlace</h4>
+                        <p class="text-sm text-slate-500" style="">El candidato completa la entrevista simulada por voz o chat en el tiempo marcado. Sin coordinar agendas.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative pt-8 animate-on-scroll text-center md:text-left" style="animation-delay: 300ms;">
+                        <div class="w-8 h-8 rounded-full bg-[#0d1017] border flex items-center justify-center text-sm font-bold absolute top-8 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-0 -translate-y-1/2 z-10 border-slate-700 text-slate-400">3</div>
+                        <h4 class="font-medium text-lg mt-6 mb-2 text-white">Recibe el informe</h4>
+                        <p class="text-slate-500 text-sm">Visualiza métricas de soft skills, capacidad de negociación y cierre. Entrevista solo a los mejores.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Use Case Section -->
+        <section class="lg:px-12 pt-24 pr-6 pb-24 pl-6" id="use-cases">
+            <div class="bg-gradient-to-br to-[#0f121a] rounded-[2.5rem] p-8 lg:p-20 border relative overflow-hidden animate-on-scroll from-indigo-900/20 border-white/5">
+                <!-- Content -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+                    <div class="space-y-6">
+                        <span class="font-medium tracking-wide uppercase text-xs text-indigo-400">Caso de uso estrella</span>
+                        <h2 class="text-4xl lg:text-5xl tracking-tight font-display font-medium text-white">
+                            Construido para equipos de Ventas.
+                        </h2>
+                        <p class="text-lg leading-relaxed text-slate-300">
+                            Antes de hacer una sola llamada a un cliente real, sabrás si ese candidato puede vender. MentrAI simula conversaciones de prospección, discovery o resolución de objeciones.
+                        </p>
+                        <div class="flex flex-col gap-3 pt-4">
+                            <div class="flex items-center gap-3">
+                                <iconify-icon icon="lucide:check" class="text-emerald-400"></iconify-icon>
+                                <span class="text-slate-400">Evaluar Sales Development Reps (SDRs)</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <iconify-icon icon="lucide:check" class="text-emerald-400"></iconify-icon>
+                                <span class="text-slate-400">Evaluar Account Executives (AEs)</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <iconify-icon icon="lucide:check" class="text-emerald-400"></iconify-icon>
+                                <span class="text-slate-400">Evaluar Customer Success Managers</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Representation of a Scorecard -->
+                    <div class="bg-[#0B0F19] rounded-2xl border p-8 shadow-2xl transform lg:rotate-2 hover:rotate-0 transition-transform duration-500 border-slate-800">
+                        <div class="flex justify-between items-center mb-6">
+                            <h4 class="font-medium text-white">Resultados: Simulación Cold Call</h4>
+                            <span class="font-display text-xl font-medium text-emerald-400">A+</span>
+                        </div>
+                        <div class="space-y-6">
+                            <!-- Metric 1 -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-slate-400">Tono y Confianza</span>
+                                    <span class="text-white">9.5/10</span>
+                                </div>
+                                <div class="h-2 rounded-full overflow-hidden bg-slate-800">
+                                    <div class="h-full bg-indigo-500 w-[95%]"></div>
+                                </div>
+                            </div>
+                            <!-- Metric 2 -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-slate-400">Escucha Activa</span>
+                                    <span class="text-white">8.2/10</span>
+                                </div>
+                                <div class="h-2 rounded-full overflow-hidden bg-slate-800">
+                                    <div class="h-full bg-indigo-500 w-[82%]"></div>
+                                </div>
+                            </div>
+                            <!-- Metric 3 -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-slate-400">Cierre de Reunión</span>
+                                    <span class="text-white">10/10</span>
+                                </div>
+                                <div class="h-2 rounded-full overflow-hidden bg-slate-800">
+                                    <div class="h-full bg-emerald-500 w-[100%]"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-slate-800">
+                            <p class="text-xs text-slate-500 uppercase tracking-widest mb-2">AI Summary</p>
+                            <p class="text-sm italic text-slate-300">"El candidato demostró una resiliencia excepcional ante la objeción de 'no tengo presupuesto', logrando redirigir la conversación hacia el coste de inacción."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision / Future -->
+        <section class="py-16 px-6 lg:px-12 text-center">
+            <div class="max-w-2xl mx-auto animate-on-scroll">
+                <span class="text-xs font-medium text-slate-500 uppercase tracking-widest border px-3 py-1 rounded-full border-slate-800 bg-slate-900/50">Nuestra Visión</span>
+                <h2 class="text-3xl font-display font-medium mt-6 mb-4 text-white">Más allá de las ventas.</h2>
+                <p class="leading-relaxed text-slate-400">
+                    MentrAI nació de la colaboración directa con hiring managers del sector tecnológico. Hoy validamos vendedores, mañana ayudaremos a construir equipos de soporte y atención al cliente de clase mundial.
+                </p>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="px-6 lg:px-6 pb-6">
+            <div class="rounded-[2rem] p-12 lg:p-24 text-center relative overflow-hidden animate-on-scroll bg-indigo-600">
+                <!-- Abstract circles -->
+                <div class="absolute top-0 left-0 w-64 h-64 rounded-full mix-blend-overlay filter blur-3xl opacity-20 -translate-x-1/2 -translate-y-1/2 bg-indigo-400"></div>
+                <div class="absolute bottom-0 right-0 w-64 h-64 rounded-full mix-blend-overlay filter blur-3xl opacity-20 translate-x-1/2 translate-y-1/2 bg-purple-400"></div>
+                
+                <div class="relative z-10 max-w-2xl mx-auto space-y-8">
+                    <h2 class="text-4xl lg:text-5xl tracking-tight font-display font-medium text-white">
+                        ¿Listo para dejar de adivinar?
+                    </h2>
+                    <p class="text-lg text-indigo-100">
+                        Únete a las empresas que contratan con certeza. Simula tu próxima contratación con MentrAI hoy mismo.
+                    </p>
+                    <div class="flex justify-center gap-4">
+                        <button class="transition-colors text-base font-medium rounded-full px-8 py-4 shadow-xl bg-white text-indigo-600 hover:bg-slate-100">
+                            Reservar demo
+                        </button>
+                    </div>
+                    <p class="text-sm opacity-70 text-indigo-200">No requiere tarjeta de crédito para empezar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t pt-16 pb-8 px-6 lg:px-12 bg-[#0B0F19] border-white/5">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" class="text-white" style="" data-icon-set="lucide" data-lucide="bar-chart-2"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 21v-6m7 6V3m7 18V9"></path></svg>
+                        <span class="font-display font-medium text-white">MentrAI</span>
+                    </div>
+                    <p class="text-sm text-slate-500">
+                        Inteligencia artificial para equipos de RRHH que exigen datos, no intuición.
+                    </p>
+                </div>
+                <div class="">
+                    <h4 class="font-medium mb-4 text-sm text-white">Producto</h4>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li class=""><a href="#" class="transition-colors hover:text-indigo-400">Simulaciones</a></li>
+                        <li class=""><a href="#" class="transition-colors hover:text-indigo-400">Analytics</a></li>
+                        
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4 text-sm text-white">Compañía</h4>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li><a href="#" class="transition-colors hover:text-indigo-400">Sobre nosotros</a></li>
+                        <li><a href="#" class="transition-colors hover:text-indigo-400">Blog</a></li>
+                        
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4 text-sm text-white">Legal</h4>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li><a href="#" class="transition-colors hover:text-indigo-400">Privacidad</a></li>
+                        <li><a href="#" class="transition-colors hover:text-indigo-400">Términos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs border-white/5 text-slate-600">
+                <p>© 2024 MentrAI Inc. Todos los derechos reservados.</p>
+                <div class="flex gap-4">
+                    <iconify-icon icon="lucide:twitter" width="16" class="cursor-pointer transition-colors hover:text-white"></iconify-icon>
+                    <iconify-icon icon="lucide:linkedin" width="16" class="cursor-pointer transition-colors hover:text-white"></iconify-icon>
+                    <iconify-icon icon="lucide:github" width="16" class="cursor-pointer transition-colors hover:text-white"></iconify-icon>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+</body></html>
