@@ -120,3 +120,29 @@ enum DemoStatus {
   COMPLETED
   CANCELLED
 }
+
+model BlogPost {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  title       String
+  excerpt     String
+  content     String   @db.Text
+  coverImage  String?
+  category    BlogCategory
+  tags        String[]
+  author      String   @default("MentrAI Team")
+  readTime    Int      // in minutes
+  published   Boolean  @default(false)
+  views       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum BlogCategory {
+  AI_STRATEGY
+  BEST_PRACTICES
+  PRODUCT_UPDATES
+  CASE_STUDIES
+  INSIGHTS
+  GENERAL
+}
